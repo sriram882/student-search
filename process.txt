@@ -1,0 +1,71 @@
+✅ Step 1: Open MySQL
+
+Open:
+
+MySQL Command Line / Terminal
+OR
+MySQL Workbench
+✅ Step 2: Run these commands
+
+Just copy and execute 👇
+
+CREATE DATABASE test;
+
+USE test;
+
+CREATE TABLE Student (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    age INT
+);
+✅ Step 3: Insert sample data (IMPORTANT for testing)
+INSERT INTO Student VALUES (1, 'Ram', 20);
+INSERT INTO Student VALUES (2, 'Sita', 22);
+INSERT INTO Student VALUES (3, 'John', 21);
+✅ Step 4: Check data
+SELECT * FROM Student;
+
+👉 You should see records like:
+
+1 Ram 20
+2 Sita 22
+3 John 21
+
+finally, create a java program
+
+
+import java.sql.*;
+import java.util.Scanner;
+
+public class SearchStudent {
+
+    static final String URL = "jdbc:mysql://localhost:3306/test";
+    static final String USER = "root";
+    static final String PASS = "password";
+
+    public static void main(String[] args) throws Exception {
+
+        Connection con = DriverManager.getConnection(URL, USER, PASS);
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter Student ID to search: ");
+        int id = sc.nextInt();
+
+        PreparedStatement ps = con.prepareStatement(
+            "SELECT * FROM Student WHERE id=?");
+        ps.setInt(1, id);
+
+        ResultSet rs = ps.executeQuery();
+
+        if (rs.next()) {
+            System.out.println("Record Found:");
+            System.out.println("ID: " + rs.getInt("id"));
+            System.out.println("Name: " + rs.getString("name"));
+            System.out.println("Age: " + rs.getInt("age"));
+        } else {
+            System.out.println("Student not found");
+        }
+
+        con.close();
+    }
+}
